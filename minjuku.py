@@ -187,6 +187,6 @@ def checkfile(f):
     with open(f,"r") as check:
         sjk=check.readlines()
     for i in sjk:
-        valid=check_single_line(i.strip())
+        check_single_line(i.strip())
 l("","proof.txt","2026-12-02-h08m47utc2.txt")
-#checkfile("proof.txt")
+#checkfile("componentlines_alt.sjk")
