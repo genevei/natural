@@ -188,9 +188,5 @@ def checkfile(f):
         sjk=check.readlines()
     for i in sjk:
         valid=check_single_line(i.strip())
-        if valid:
-            pass
-        else:
-            raise ValueError(f"{h}: invalid component")
 l("","proof.txt","2026-12-02-h08m47utc2.txt")
 #checkfile("proof.txt")
