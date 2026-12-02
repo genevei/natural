@@ -1,9 +1,9 @@
 # 73 unsynthesised natural still lifes
 (as of 2 December 2026)
 ## Prerequisites
-Python (preferably 3.10 or later)
-Lifelib (install with ``python -m pip install --upgrade python-lifelib``)
-7zip (optional, but what ended up being used to compress the component lines)
+* Python (preferably 3.10 or later)
+* Lifelib (install with ``python -m pip install --upgrade python-lifelib``)
+* 7zip (optional, but what ended up being used to compress the component lines)
 ## DECOMPRESS BEFORE RUNNING!!
 ``componentlines.sjk.gz`` is a rather unwieldy file, totalling over 520,419 lines, hence why you'll need to decompress it first (as ``minjuku.py`` won't take it very nicely otherwise).
 Lots of tools exist to decompress gzip files, so what tool you choose to use is entirely at your discretion (in 7zip, the resulting file can be extracted and the original file returned to its proper location.)
