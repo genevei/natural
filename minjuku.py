@@ -7,6 +7,7 @@ lt = sess.lifetree(n_layers=1)
 oriens = ("identity", "rot90", "rot180", "rot270", "flip_y", "swap_xy_flip", "flip_x", "swap_xy")
 orien_letters = "FLBRflbr"
 inv_ocodes = dict(zip(orien_letters, oriens))
+moore = lt.pattern("3o$3o$3o")(-1, -1)
 class gset:
     def __init__(self, ll):
         self.l = ll
@@ -92,6 +93,33 @@ def read_components(flist=comp_files, verbose=False):
         except FileNotFoundError:
             continue
     return res 
+def disjoint_ranges_check(pos_gliders, constell, neg_gliders, direc, d, p):
+    if 4 * abs(d) < p: order = [pos_gliders, constell, neg_gliders]
+    elif 4 * d < -p: order = [pos_gliders, neg_gliders, constell]
+    elif 4 * d > p: order = [constell, pos_gliders, neg_gliders]
+    elif 4 * d == -p: order = [pos_gliders, constell + neg_gliders]
+    elif 4 * d == p: order = [constell + pos_gliders, neg_gliders]
+    ranges = []
+    for pat in order:
+        if not pat: continue
+        x, y, width, height = pat.convolve(moore).getrect()
+        if direc == "x": ranges += [x, x + width - 1]
+        elif direc == "y": ranges += [y, y + height - 1]
+    return all(ranges[i] < ranges[i + 1] for i in range(len(ranges) - 1))
+def rewind_check(base, glider_set):
+    x, y = base.displacement
+    p = base.period
+    for expo in range(64):
+        base_rw = base[-2 ** expo]
+        glider_set_rw = glider_set[-2 ** expo]
+        if (base_rw + glider_set_rw.s)[2 ** expo] != base + glider_set.s:
+            return False
+        se, sw, nw, ne = glider_set_rw.l
+        c1 = disjoint_ranges_check(se + ne, base_rw, sw + nw, "x", x, p)
+        c2 = disjoint_ranges_check(se + sw, base_rw, ne + nw, "y", y, p)
+        if c1 and c2:
+            return True
+    return True
 def check_single_line(line):
     base, glider_set = realise_comp(line, separate=True)
     if not rewind_check(base, glider_set):
