@@ -171,7 +171,7 @@ def lookup_synth(min_paths, cstr_or_name, orien_lock=True, gnf=False, verbose=Fa
             if not line in known:
                 print(line)
                 known.add(line)
-    return No
+    return N
 def l(mode, out, inp):
     with open(inp) as n:
         pats=[i.strip() for i in n.readlines()]
