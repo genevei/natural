@@ -8,6 +8,7 @@ oriens = ("identity", "rot90", "rot180", "rot270", "flip_y", "swap_xy_flip", "fl
 orien_letters = "FLBRflbr"
 inv_ocodes = dict(zip(orien_letters, oriens))
 moore = lt.pattern("3o$3o$3o")(-1, -1)
+known=set()
 class gset:
     def __init__(self, ll):
         self.l = ll
@@ -167,9 +168,10 @@ def lookup_synth(min_paths, cstr_or_name, orien_lock=True, gnf=False, verbose=Fa
         curr = pred[1]
     if verbose:
         for line in lines[::-1]:
-            print(line)
-        print()
-    return N
+            if not line in known:
+                print(line)
+                known.add(line)
+    return No
 def l(mode, out, inp):
     with open(inp) as n:
         pats=[i.strip() for i in n.readlines()]
@@ -180,7 +182,7 @@ def l(mode, out, inp):
             N = lookup_synth(min_paths, pat, verbose="True")
         except ValueError:
             unsolved.append(pat)
-    with open(out,"w+") as g:
+    with open(out,"w") as g:
         for n in range(len(unsolved)):
             g.write(unsolved[n]+("\n" if n!=len(unsolved)-1 else ""))
 def checkfile(f):
@@ -188,5 +190,6 @@ def checkfile(f):
         sjk=check.readlines()
     for i in sjk:
         check_single_line(i.strip())
+    print("No errors found")
 l("","proof.txt","2026-12-02-h08m47utc2.txt")
 #checkfile("componentlines_alt.sjk")
