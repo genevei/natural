@@ -9,6 +9,9 @@ orien_letters = "FLBRflbr"
 inv_ocodes = dict(zip(orien_letters, oriens))
 moore = lt.pattern("3o$3o$3o")(-1, -1)
 known=set()
+inp="2026-12-25-h14m18utc2.txt"
+with open(inp) as n:
+    pats=[i.strip() for i in n.readlines()]
 class gset:
     def __init__(self, ll):
         self.l = ll
@@ -169,12 +172,10 @@ def lookup_synth(min_paths, cstr_or_name, orien_lock=True, gnf=False, verbose=Fa
     if verbose:
         for line in lines[::-1]:
             if not line in known:
-                print(line)
                 known.add(line)
+                print(line+("\n" if not (cstr==pats[-1] and line!=lines[-1]) else ""),end="")
     return N
-def l(mode, out, inp):
-    with open(inp) as n:
-        pats=[i.strip() for i in n.readlines()]
+def l(out, inp):
     min_paths = dijkstra(["componentlines.sjk"])
     unsolved=[]
     for pat in pats:
@@ -188,8 +189,9 @@ def l(mode, out, inp):
 def checkfile(f):
     with open(f,"r") as check:
         sjk=check.readlines()
-    for i in sjk:
-        check_single_line(i.strip())
-    print("No errors found")
-l("","proof.txt","2026-12-02-h08m47utc2.txt")
-#checkfile("componentlines_alt.sjk")
+    print("Beginning check")
+    for i in range(len(sjk)):
+        check_single_line(sjk[i].strip())
+        if i%10000==0 and i!=0:print(f"{i}/{str(len(sjk))}")
+    print("Check finished")
+l("proof.txt",inp)
